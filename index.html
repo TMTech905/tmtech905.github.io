@@ -8,17 +8,27 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         background: radial-gradient(circle at 30% 20%, #2b1d5c, #0d0b1f 70%); color: #eef; }
-  main { max-width: 560px; width: 100%; padding: 40px 28px; text-align: center; }
-  h1 { font-size: 2.6rem; margin: 0 0 8px; letter-spacing: .5px; }
-  .tag { color: #b9b4e6; margin: 0 0 36px; line-height: 1.5; }
-  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
-          border-radius: 16px; padding: 22px; margin-bottom: 18px; text-align: left; }
-  h2 { font-size: 1.05rem; margin: 0 0 10px; color: #ffd36b; }
-  p { margin: 6px 0; line-height: 1.5; }
-  a { color: #8fd0ff; }
-  footer { margin-top: 28px; font-size: .85rem; color: #8a86b0; }
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #eef;
+         background: radial-gradient(circle at 20% 10%, #33206b 0%, transparent 45%),
+                     radial-gradient(circle at 85% 90%, #4a1238 0%, transparent 45%), #0c0a1c; }
+  main { width: 100%; max-width: 820px; padding: 48px 24px; text-align: center; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 0 0 8px; letter-spacing: .5px; }
+  .tag { color: #b9b4e6; margin: 0 0 44px; line-height: 1.5; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 26px; }
+  .app { position: relative; display: block; padding: 22px 18px 20px; border-radius: 24px; text-decoration: none; color: inherit;
+         background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+         transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  a.app:hover, a.app:focus-visible { transform: translateY(-6px); background: rgba(255,255,255,.09);
+         box-shadow: 0 16px 40px rgba(120, 90, 255, .35); outline: none; }
+  .app img { width: 100%; max-width: 160px; aspect-ratio: 1; border-radius: 22%; display: block; margin: 0 auto 16px;
+         box-shadow: 0 10px 28px rgba(0,0,0,.5); }
+  .app h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .app span { font-size: .85rem; color: #8fd0ff; }
+  .soon span { color: #ffd36b; }
+  .soon img { filter: saturate(.85); }
+  .contact { margin-top: 48px; color: #b9b4e6; line-height: 1.6; }
+  .contact a { color: #8fd0ff; font-weight: 600; }
+  footer { margin-top: 26px; font-size: .85rem; color: #77739c; }
 </style>
 </head>
 <body>
@@ -26,19 +36,25 @@
   <h1>T&amp;M Tech</h1>
   <p class="tag">Mobil oyun ve uygulama geliştiricisi<br>Mobile game and app developer</p>
 
-  <div class="card">
-    <h2>Uygulamalarımız / Our apps</h2>
-    <p><strong>Space Cat Run!</strong> — Yakında / Coming soon · <a href="https://sites.google.com/view/space-cat-run-privacy-policy">Gizlilik / Privacy</a></p>
-    <p><strong>Zamanı Yakala</strong> — <a href="https://play.google.com/store/apps/details?id=com.aistudio.saniyetahmini.ptgyme">Google Play</a> · <a href="https://sites.google.com/view/zamani-yakala-privacy-policy">Gizlilik / Privacy</a></p>
-    <p><strong>Mors Eğitmenim</strong> — <a href="https://play.google.com/store/apps/details?id=com.tmtech.morsetrainer">Google Play</a> · <a href="https://sites.google.com/view/mors-egitmeni-privacy-policy">Gizlilik / Privacy</a></p>
+  <div class="apps">
+    <div class="app soon">
+      <img src="icons/space-cat-run.png" alt="Space Cat Run!">
+      <h2>Space Cat Run!</h2>
+      <span>Yakında · Coming soon</span>
+    </div>
+    <a class="app" href="https://play.google.com/store/apps/details?id=com.aistudio.saniyetahmini.ptgyme" target="_blank" rel="noopener">
+      <img src="icons/zamani-yakala.png" alt="Zamanı Yakala">
+      <h2>Zamanı Yakala</h2>
+      <span>Google Play ›</span>
+    </a>
+    <a class="app" href="https://play.google.com/store/apps/details?id=com.tmtech.morsetrainer" target="_blank" rel="noopener">
+      <img src="icons/mors-egitmenim.png" alt="Mors Eğitmenim">
+      <h2>Mors Eğitmenim</h2>
+      <span>Google Play ›</span>
+    </a>
   </div>
 
-  <div class="card">
-    <h2>İletişim / Contact</h2>
-    <p>Soru, öneri ve destek için / For questions, feedback and support:</p>
-    <p><a href="mailto:tmtech905@gmail.com">tmtech905@gmail.com</a></p>
-  </div>
-
+  <p class="contact">İletişim / Contact<br><a href="mailto:tmtech905@gmail.com">tmtech905@gmail.com</a></p>
   <footer>&copy; 2026 T&amp;M Tech</footer>
 </main>
 </body>
